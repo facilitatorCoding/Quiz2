@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python & OOP Skills Assessment</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#19243d;--text:#edf2ff;--muted:#a9b6d0;--accent:#7c9cff;--accent2:#42d6b5;--bad:#ff7585;--good:#5be0a2;--line:#2b3856}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1b2b50 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+.wrap{max-width:980px;margin:auto;padding:28px 18px 60px}.hero{padding:26px 0 18px}.eyebrow{color:var(--accent2);font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.76rem}.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin:10px 0}.hero p{color:var(--muted);max-width:720px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.chip{border:1px solid var(--line);background:#111a2c;padding:6px 11px;border-radius:99px;color:#cbd6ed;font-size:.84rem}
+.panel{background:linear-gradient(145deg,rgba(25,36,61,.97),rgba(16,24,42,.97));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 60px #0003}
+.start-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}.metric{background:#0e1729;border:1px solid var(--line);border-radius:13px;padding:14px}.metric b{display:block;font-size:1.35rem}.muted{color:var(--muted)}button{border:0;border-radius:11px;padding:12px 18px;font-weight:800;cursor:pointer;background:var(--accent);color:#081126;font-size:.95rem}button:hover{filter:brightness(1.08)}button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#263653;color:var(--text);border:1px solid #405274}.danger{background:#462534;color:#ffdce1;border:1px solid #7a4050}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}.progress{height:8px;background:#0b1324;border-radius:99px;overflow:hidden;margin:12px 0 22px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+.qnum{color:var(--accent2);font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.qtitle{font-size:1.35rem;line-height:1.35;margin:8px 0 14px}.prompt{color:#d7e0f3;margin:0 0 14px}.code{background:#080e1b;border:1px solid #2a3959;border-radius:12px;padding:15px;overflow:auto;color:#d8e5ff;font: .9rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+.options{display:grid;gap:10px;margin:16px 0}.option{display:flex;gap:11px;align-items:flex-start;background:#111b30;border:1px solid #2b3b5c;border-radius:12px;padding:12px;cursor:pointer}.option:hover{border-color:#7894ed}.option input{margin-top:5px;accent-color:var(--accent);transform:scale(1.1)}.option.selected{border-color:var(--accent);background:#1a2947}
+input[type=text],textarea{width:100%;background:#0b1426;border:1px solid #344565;color:var(--text);padding:13px;border-radius:10px;font:inherit}textarea{min-height:110px;resize:vertical}.hint{font-size:.85rem;color:var(--muted);margin-top:8px}.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.nav-right{display:flex;gap:10px}.hidden{display:none!important}
+.result-score{font-size:3rem;font-weight:900;line-height:1.1;color:var(--accent2)}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.review-item{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0;background:#10192b}.review-item.correct{border-left:4px solid var(--good)}.review-item.wrong{border-left:4px solid var(--bad)}.review-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.tag{font-size:.75rem;border-radius:99px;padding:3px 9px;background:#263653;color:#dce6ff}.answer{margin:9px 0;color:#dce6f8}.explain{color:var(--muted);font-size:.93rem}.section-title{margin:28px 0 8px}.footer{margin-top:18px;color:var(--muted);font-size:.82rem}
+@media(max-width:650px){.start-grid,.result-grid{grid-template-columns:1fr}.panel{padding:17px}.nav{flex-wrap:wrap}.nav-right{width:100%}.nav button{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow">Technical readiness • Diagnostic assessment</div>
+<h1>Python & OOP<br>Skills Assessment</h1>
+<p>A challenging 45-question diagnostic for a learner who says they already know Python and object-oriented programming. It tests language semantics, data structures, iteration, functions, OOP design, debugging and algorithmic reasoning—not just syntax recall.</p>
+<div class="chips"><span class="chip">45 questions</span><span class="chip">Approx. 60–80 minutes</span><span class="chip">MCQ + code analysis + debugging + short answers</span><span class="chip">Review every mistake at the end</span></div>
+</header>
+
+<section id="intro" class="panel">
+<h2>Before you begin</h2>
+<p class="muted">Attempt this without Google, AI assistants, or running the snippets. For code-output questions, reason through the execution. For typed answers, use the expected Python term or expression; harmless spacing differences are accepted.</p>
+<div class="start-grid">
+<div class="metric"><b>45</b><span class="muted">Questions</span></div><div class="metric"><b>100</b><span class="muted">Total points (equally weighted)</span></div>
+<div class="metric"><b>5 areas</b><span class="muted">Core Python, functions, data structures, OOP, problem-solving</span></div><div class="metric"><b>Final report</b><span class="muted">Score, accuracy and explanations for incorrect answers</span></div>
+</div>
+<p><strong>Scoring:</strong> All 45 questions are equally weighted and the final score is scaled to 100. Typed answers are checked against accepted answers. The final review shows the correct answer and explanation for every missed question.</p>
+<button id="startBtn">Start assessment →</button>
+</section>
+
+<section id="quiz" class="panel hidden">
+<div class="topline"><span id="category">CATEGORY</span><span id="counter">Question 1 of 40</span></div>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<div class="qnum" id="qnum">QUESTION 01</div>
+<h2 class="qtitle" id="question"></h2>
+<p class="prompt" id="prompt"></p>
+<pre class="code hidden" id="code"></pre>
+<div id="answerArea"></div>
+<div class="nav">
+<button class="secondary" id="prevBtn">← Previous</button>
+<div class="nav-right"><button class="secondary" id="nextBtn">Next →</button><button id="submitBtn" class="hidden">Submit assessment</button></div>
+</div>
+<p class="hint">You can move between questions. Your answers are retained until you submit.</p>
+</section>
+
+<section id="results" class="panel hidden">
+<div class="eyebrow">Assessment complete</div>
+<h2>Your result</h2>
+<div class="result-score" id="score">0 / 100</div>
+<p id="verdict" class="muted"></p>
+<div class="result-grid">
+<div class="metric"><b id="correctCount">0</b><span class="muted">Correct</span></div>
+<div class="metric"><b id="incorrectCount">0</b><span class="muted">Incorrect / unanswered</span></div>
+<div class="metric"><b id="percent">0%</b><span class="muted">Accuracy</span></div>
+</div>
+<p id="areaBreakdown" class="muted"></p>
+<div class="nav"><button class="secondary" id="retryBtn">Retake assessment</button><button id="reviewBtn">Review answers ↓</button></div>
+</section>
+
+<section id="review" class="hidden">
+<h2 class="section-title">Answer review</h2>
+<p class="muted">Every question is shown below. Incorrect answers include the expected answer and an explanation so the learner can identify exactly what needs revision.</p>
+<div id="reviewList"></div>
+<button id="backTop" class="secondary">Back to result ↑</button>
+</section>
+<div class="footer">Teacher note: use the result as a diagnostic, not as the sole measure of ability. A learner should be able to explain their reasoning and modify the code, not merely select an option.</div>
+</div>
+<script>
+const questions = [
+{cat:"Python semantics",type:"mcq",q:"What is printed by this code?",code:"a = [1, 2, 3]\nb = a\nb += [4]\nprint(a, b, a is b)",opts:["[1, 2, 3] [1, 2, 3, 4] False","[1, 2, 3, 4] [1, 2, 3, 4] True","[1, 2, 3, 4] [1, 2, 3, 4] False","TypeError"],a:1,exp:"b references the same list as a. Augmented assignment on a list mutates it in place, so both names see the appended element and identity remains True."},
+{cat:"Python semantics",type:"mcq",q:"What is the value of x after this expression?",code:"x = (1, 2, [3, 4])\nx[2].append(5)",opts:["The tuple becomes (1, 2, [3, 4, 5])","TypeError: tuple is immutable","The list is copied, so x is unchanged","The tuple becomes (1, 2, [3, 4]) and a new tuple is created"],a:0,exp:"A tuple prevents reassignment of its slots, but it can contain a mutable object. The nested list can still be mutated."},
+{cat:"Python semantics",type:"mcq",q:"What does this print?",code:"print(bool([]), bool('0'), bool(0), bool(''))",opts:["False False False False","False True False False","True True False False","False True True False"],a:1,exp:"Empty containers and empty strings are falsey. Any non-empty string—including '0'—is truthy. Numeric zero is falsey."},
+{cat:"Python semantics",type:"mcq",q:"Which statement about Python's `is` and `==` is correct?",opts:["They are interchangeable for all built-in objects.","`is` checks value equality; `==` checks object identity.","`is` checks identity; `==` asks objects to compare values/equality.","`==` always compares memory addresses."],a:2,exp:"Identity asks whether two references point to the same object. Equality uses the object's equality implementation and may be customised."},
+{cat:"Python semantics",type:"mcq",q:"What is the output?",code:"x = [0, 1, 2, 3, 4, 5]\nprint(x[1:5:2])",opts:["[1, 2, 3, 4]","[1, 3]","[2, 4]","[1, 3, 5]"],a:1,exp:"The slice starts at index 1, stops before index 5, and takes every second element: indices 1 and 3."},
+{cat:"Python semantics",type:"fill",q:"Fill in the built-in function that returns an iterator producing index-value pairs when looping over a sequence.",prompt:"for index, value in ______(['a', 'b']):",accepted:["enumerate"],display:"enumerate",exp:"enumerate(iterable) yields pairs of (index, item), optionally starting from a supplied integer."},
+{cat:"Python semantics",type:"mcq",q:"What is the output?",code:"items = [1, 2, 3]\nresult = [x * 2 for x in items if x % 2]\nprint(result)",opts:["[2, 4, 6]","[1, 3]","[2, 6]","[4]"],a:2,exp:"The filter keeps odd values (1 and 3), then the expression doubles them."},
+{cat:"Python semantics",type:"mcq",q:"Which statement about dictionaries in modern Python is correct?",opts:["Dictionary keys must be strings.","Dictionaries preserve insertion order as a language guarantee.","Dictionary values must be unique.","Looking up a missing key with d[k] returns None."],a:1,exp:"Insertion order is guaranteed in Python 3.7+. Keys must be hashable; values need not be unique. A missing key raises KeyError."},
+{cat:"Python semantics",type:"debug",q:"A developer wants to remove all even numbers. Which implementation is safe and behaves as intended?",code:"nums = [1, 2, 3, 4, 5, 6]",opts:["for n in nums:\n    if n % 2 == 0:\n        nums.remove(n)","nums = [n for n in nums if n % 2 != 0]","for i in range(len(nums)):\n    if nums[i] % 2 == 0:\n        del nums[i]","nums.sort()"],a:1,exp:"A list comprehension builds a new list from the original without mutating the list being iterated. Removing elements while iterating can skip items; index deletion can shift later indices."},
+{cat:"Python semantics",type:"mcq",q:"What is printed?",code:"print(list(zip([1, 2, 3], ['a', 'b'])))",opts:["[(1, 'a'), (2, 'b'), (3, None)]","[(1, 'a'), (2, 'b')]","[(1, 'a'), (2, 'b'), (3, '')]","ValueError because lengths differ"],a:1,exp:"zip stops when the shortest iterable is exhausted. itertools.zip_longest is used when padding is desired."},
+{cat:"Functions & scope",type:"mcq",q:"What is printed on the two calls?",code:"def add_item(x, bucket=[]):\n    bucket.append(x)\n    return bucket\n\nprint(add_item(1))\nprint(add_item(2))",opts:["[1] then [2]","[1] then [1, 2]","[1] then [1]","A new list is created on every call"],a:1,exp:"Default argument expressions are evaluated once when the function is defined. The same list is reused across calls. Use None and create a list inside the function."},
+{cat:"Functions & scope",type:"mcq",q:"What is the output?",code:"x = 10\ndef f():\n    x = 3\n    def g():\n        return x\n    return g()\nprint(f())",opts:["10","3","None","UnboundLocalError"],a:1,exp:"g closes over the x in f's enclosing scope. This is lexical scoping (a closure), so it returns 3."},
+{cat:"Functions & scope",type:"fill",q:"Which keyword allows a function to rebind a variable from the nearest enclosing function scope (not the global scope)?",accepted:["nonlocal"],display:"nonlocal",exp:"nonlocal marks a name as belonging to the nearest enclosing function scope. global targets the module-level binding."},
+{cat:"Functions & scope",type:"mcq",q:"What is printed?",code:"def f(a, *args, **kwargs):\n    return a, args, kwargs\nprint(f(1, 2, 3, x=4, y=5))",opts:["(1, [2, 3], {'x': 4, 'y': 5})","(1, (2, 3), {'x': 4, 'y': 5})","(1, (2, 3), [('x', 4), ('y', 5)])","TypeError"],a:1,exp:"Extra positional arguments are collected into a tuple by *args; extra keyword arguments are collected into a dictionary by **kwargs."},
+{cat:"Functions & scope",type:"mcq",q:"A generator function contains `yield`. What happens when it is called?",opts:["Its body runs immediately until the first yield.","It returns a generator object; execution proceeds as it is iterated.","It returns a list of yielded values.","It runs in a separate operating-system thread."],a:1,exp:"Calling a generator function creates a generator object. Its body executes incrementally as next() or iteration requests values."},
+{cat:"Functions & scope",type:"debug",q:"This function should return the first n square numbers. What is the key correction?",code:"def squares(n):\n    result = []\n    for i in range(n):\n        result.append(i ** 2)\n        return result",opts:["Move `return result` outside the for loop.","Replace append with extend.","Replace range(n) with range(n + 1).","Add `global result`."],a:0,exp:"The current return is inside the loop, so the function exits after the first iteration. Dedent return so the loop completes."},
+{cat:"Functions & scope",type:"mcq",q:"What is the result?",code:"fns = [lambda: i for i in range(3)]\nprint([f() for f in fns])",opts:["[0, 1, 2]","[2, 2, 2]","[0, 0, 0]","NameError"],a:1,exp:"The lambdas look up i when called, not when created. After the loop, i is 2. Capture the current value with lambda i=i: i."},
+{cat:"Functions & scope",type:"fill",q:"Complete the expression to sort a list of words by length, shortest first.",prompt:"words.sort(key=________)",accepted:["len"],display:"len",exp:"The key argument receives a callable. Passing len (without calling it) tells sort to compare each item's length."},
+{cat:"Functions & scope",type:"mcq",q:"Which statement about exceptions is most accurate?",opts:["A finally block runs only when no exception occurs.","An except block catches every possible error by default.","A finally block is intended for cleanup and normally runs whether or not an exception occurred.","Raising an exception terminates the entire Python process in all contexts."],a:2,exp:"finally is used for cleanup and normally executes on both success and exception paths. Process termination and exception handling depend on context."},
+{cat:"Data structures & algorithms",type:"mcq",q:"What is the average-case time complexity of membership testing `x in my_set` for a built-in set?",opts:["O(1)","O(log n)","O(n)","O(n log n)"],a:0,exp:"Set membership is average-case O(1) using hashing, though pathological collision scenarios can degrade performance."},
+{cat:"Data structures & algorithms",type:"mcq",q:"Which data structure is the best fit for repeatedly adding/removing items from both ends?",opts:["list","collections.deque","tuple","set"],a:1,exp:"collections.deque is designed for efficient appends and pops at both ends, typically O(1)."},
+{cat:"Data structures & algorithms",type:"mcq",q:"What does this print?",code:"d = {'a': 1, 'b': 2}\nprint(d.get('c', 99))",opts:["None","KeyError","99","'c'"],a:2,exp:"dict.get(key, default) returns the provided default when the key is absent; it does not raise KeyError."},
+{cat:"Data structures & algorithms",type:"mcq",q:"A list has n elements. What is the time complexity of inserting at index 0 using list.insert(0, value)?",opts:["O(1)","O(log n)","O(n)","O(n log n)"],a:2,exp:"Existing elements must shift right to make room at the front, so insertion at the beginning is O(n)."},
+{cat:"Data structures & algorithms",type:"fill",q:"What is the standard Python module that provides `Counter` for counting hashable objects?",accepted:["collections"],display:"collections",exp:"Counter is available as collections.Counter (capital C)."},
+{cat:"Data structures & algorithms",type:"mcq",q:"What is the output?",code:"s = {True, 1, 1.0}\nprint(len(s))",opts:["3","2","1","TypeError"],a:2,exp:"True, 1 and 1.0 compare equal and have equal hashes, so a set treats them as the same key."},
+{cat:"Data structures & algorithms",type:"debug",q:"A binary search implementation uses `mid = (low + high) // 2`. Which condition is the safest standard loop condition when searching an inclusive interval [low, high]?",opts:["while low < high:","while low <= high:","while low != high + 1:","while True:"],a:1,exp:"For an inclusive interval, while low <= high ensures the final single candidate index is checked. The loop must update low or high to avoid stalling."},
+{cat:"Data structures & algorithms",type:"mcq",q:"Which algorithmic approach is appropriate for finding the shortest path in an unweighted graph?",opts:["Depth-first search only","Breadth-first search","Quicksort","Binary search"],a:1,exp:"BFS explores vertices in increasing number of edges from the source, finding shortest paths in unweighted graphs."},
+{cat:"Data structures & algorithms",type:"mcq",q:"What is the worst-case time complexity of Python's list.sort() (Timsort)?",opts:["O(1)","O(log n)","O(n)","O(n log n)"],a:3,exp:"Timsort has O(n log n) worst-case time and can run in O(n) on already ordered or structured data."},
+{cat:"Data structures & algorithms",type:"fill",q:"A function calls itself and must have a condition that stops further recursive calls. That condition is called the ______ case.",accepted:["base","base case"],display:"base case",exp:"The base case terminates recursion. Without a reachable base case, recursion continues until a recursion limit or another failure."},
+{cat:"Data structures & algorithms",type:"mcq",q:"You need to process a stream of values and keep only the k largest seen so far. Which approach is generally most efficient?",opts:["Sort the entire stream after every value.","Maintain a min-heap of size k.","Store values in a linked list and scan it each time.","Use a stack and reverse it."],a:1,exp:"A min-heap of size k keeps the current k largest values. Each update costs O(log k), giving O(n log k) overall."},
+{cat:"Object-oriented programming",type:"mcq",q:"What is printed?",code:"class A:\n    count = 0\n    def __init__(self):\n        A.count += 1\na = A(); b = A()\na.count = 99\nprint(A.count, b.count, a.count)",opts:["2 2 2","99 99 99","2 2 99","2 99 99"],a:2,exp:"A.count is a class attribute incremented twice. Assigning a.count creates an instance attribute that shadows the class attribute only for a."},
+{cat:"Object-oriented programming",type:"mcq",q:"What does `super()` primarily do in Python's multiple-inheritance model?",opts:["Always calls the direct parent class's method, skipping all others.","Looks up the next implementation in the method resolution order (MRO).","Creates a new parent-class instance.","Disables method overriding."],a:1,exp:"super() delegates to the next class in the MRO, enabling cooperative multiple inheritance when classes consistently use super()."},
+{cat:"Object-oriented programming",type:"mcq",q:"Which statement about `__repr__` and `__str__` is correct?",opts:["They must return an integer.","`__str__` is for readable informal output; `__repr__` aims to be an unambiguous developer representation.","`__repr__` is called only by print().","Defining `__str__` automatically disables `__repr__`."],a:1,exp:"str() and print() generally use __str__ when available; repr() and interactive representation use __repr__. Both should return strings."},
+{cat:"Object-oriented programming",type:"debug",q:"Why does this code fail, and what is the best fix?",code:"class Student:\n    def __init__(age):\n        age.age = age\n\ns = Student(15)",opts:["The constructor must be named `create`; Python does not support __init__.","The first parameter should be `self`, and assign `self.age = age`.","age must be a class attribute.","Student must inherit from object explicitly."],a:1,exp:"Instance methods receive the instance as the first argument by convention, usually self. The method signature declares only one parameter, but instance-method binding supplies the instance automatically and Student(15) supplies another argument. This raises TypeError. Define __init__(self, age) and assign self.age = age."},
+{cat:"Object-oriented programming",type:"mcq",q:"What is the output?",code:"class Base:\n    def show(self): return 'base'\nclass Child(Base):\n    def show(self): return super().show() + '-child'\nprint(Child().show())",opts:["base","child","base-child","AttributeError"],a:2,exp:"Child.show calls the next implementation in the MRO, Base.show, then appends '-child'."},
+{cat:"Object-oriented programming",type:"mcq",q:"Which design best describes encapsulation?",opts:["Putting every attribute in a global variable.","Bundling state and behaviour behind a controlled interface, preserving invariants.","Making every method static.","Preventing a class from being instantiated."],a:1,exp:"Encapsulation groups data and behaviour and controls how state is accessed or changed. Python uses conventions and properties rather than strict private access enforcement."},
+{cat:"Object-oriented programming",type:"mcq",q:"What is the key difference between a class method and a static method?",opts:["A class method receives the class as its implicit first argument; a static method receives no implicit first argument.","A static method always receives self.","A class method can only access instance attributes.","There is no difference."],a:0,exp:"@classmethod receives cls; @staticmethod receives neither self nor cls automatically. Both are accessed through the class or an instance."},
+{cat:"Object-oriented programming",type:"fill",q:"What special method lets a custom object define behaviour for the `len(obj)` built-in?",accepted:["__len__"],display:"__len__",exp:"Implement __len__(self) and return a non-negative integer to support len(obj)."},
+{cat:"Object-oriented programming",type:"mcq",q:"What is the output?",code:"class Box:\n    def __init__(self, items): self.items = items\na = Box([1, 2])\nb = Box(a.items)\nb.items.append(3)\nprint(a.items)",opts:["[1, 2]","[1, 2, 3]","[3]","TypeError"],a:1,exp:"Both Box instances receive a reference to the same list. The append mutates that shared list. Copy with list(items) if independent state is required."},
+{cat:"Object-oriented programming",type:"mcq",q:"What is the main purpose of `@property`?",opts:["To make a method run in a separate thread.","To expose method logic through attribute-style access, often with validation or computed values.","To make all attributes immutable.","To convert an instance method into a class method."],a:1,exp:"Properties provide attribute syntax while retaining control over getting, setting, and deleting values."},
+{cat:"Integrated reasoning",type:"debug",q:"The function below should return True if a string is a palindrome, ignoring case. Which implementation is correct?",code:"def is_palindrome(text):",opts:["return text == text.reverse()","return text.lower() == text.lower()[::-1]","return text.lower().sort()","return reversed(text) == text"],a:1,exp:"Strings are immutable and have no reverse() or sort() method. Slicing with [::-1] creates the reversed string; normalise case on both sides."},
+{cat:"Integrated reasoning",type:"mcq",q:"A function has O(n²) time complexity. If input size doubles, what is the approximate growth in dominant work?",opts:["2×","3×","4×","8×"],a:2,exp:"For quadratic work, (2n)² = 4n². This is an asymptotic estimate, ignoring constants and lower-order terms."},
+{cat:"Integrated reasoning",type:"mcq",q:"You are processing a very large file that does not fit in memory. Which approach is most appropriate?",opts:["Read the entire file with read() and store it in a list.","Iterate over the file line by line or in bounded-size chunks.","Convert the file into a tuple first.","Load it into a global variable."],a:1,exp:"Streaming or chunked processing bounds memory usage instead of loading the whole file at once."},
+{cat:"Integrated reasoning",type:"fill",q:"Complete the expression to make a shallow copy of list `source` using slicing.",prompt:"copy = source[____]",accepted:[":","::","0:","0:len(source)"],display:"source[:]",exp:"source[:] creates a new outer list but does not recursively copy nested mutable objects. copy = source[:] is the idiomatic form."},
+{cat:"Integrated reasoning",type:"mcq",q:"Which test is most valuable for catching a regression in a function that parses dates?",opts:["Only test one typical valid date.","Test valid, invalid, boundary, leap-year and unexpected-format inputs.","Only test that the function exists.","Run the program once manually and assume it works."],a:1,exp:"Boundary and edge-case tests expose assumptions and regressions that a single happy-path example will miss."}
+];
+
+let current=0, answers=Array(questions.length).fill(null), submitted=false;
+const $=id=>document.getElementById(id);
+function show(id){$(id).classList.remove('hidden')}
+function hide(id){$(id).classList.add('hidden')}
+function render(){
+ const q=questions[current]; $('category').textContent=q.cat; $('counter').textContent=`Question ${current+1} of ${questions.length}`;
+ $('bar').style.width=`${(current+1)/questions.length*100}%`; $('qnum').textContent=`QUESTION ${String(current+1).padStart(2,'0')} • ${q.type.toUpperCase()}`;
+ $('question').textContent=q.q; $('prompt').textContent=q.prompt||''; $('code').textContent=q.code||''; q.code?show('code'):hide('code');
+ const area=$('answerArea'); area.innerHTML='';
+ if(q.type==='mcq'||q.type==='debug'){
+   const opts=q.opts; const wrap=document.createElement('div');wrap.className='options';
+   opts.forEach((opt,i)=>{const lab=document.createElement('label');lab.className='option'+(answers[current]===i?' selected':'');
+    const radio=document.createElement('input');radio.type='radio';radio.name='answer';radio.checked=answers[current]===i;radio.addEventListener('change',()=>{answers[current]=i;render();});
+    const span=document.createElement('span');span.textContent=String.fromCharCode(65+i)+'. '+opt;
+    lab.append(radio,span);wrap.append(lab);});area.append(wrap);
+ }else{
+   const inp=document.createElement('input');inp.type='text';inp.placeholder='Type your answer here…';inp.value=answers[current]||'';inp.autocomplete='off';inp.addEventListener('input',()=>answers[current]=inp.value);area.append(inp);
+ }
+ $('prevBtn').disabled=current===0; $('nextBtn').classList.toggle('hidden',current===questions.length-1); $('submitBtn').classList.toggle('hidden',current!==questions.length-1);
+}
+function norm(s){return String(s||'').toLowerCase().trim().replace(/[`"'’]/g,'').replace(/\s+/g,'').replace(/;$/,'')}
+function isCorrect(q,ans){if(q.type==='mcq'||q.type==='debug')return ans===q.a;return q.accepted.some(x=>norm(x)===norm(ans))}
+function submit(){
+ if(submitted)return; submitted=true;
+ let correct=0;const byCat={};
+ questions.forEach((q,i)=>{const ok=isCorrect(q,answers[i]);if(ok)correct++;byCat[q.cat]??={c:0,t:0};byCat[q.cat].t++;if(ok)byCat[q.cat].c++;});
+ const score=(correct/questions.length)*100; $('score').textContent=`${Number.isInteger(score)?score:score.toFixed(1)} / 100`; $('correctCount').textContent=correct;$('incorrectCount').textContent=questions.length-correct;$('percent').textContent=`${Math.round(correct/questions.length*100)}%`;
+ let verdict=score>=90?'Excellent foundation. Move on to deeper Python internals and applied projects.':score>=75?'Strong foundation, with some gaps to close before advanced ML work.':score>=60?'Developing foundation. Review the missed concepts and retest before moving on.':'The claimed Python/OOP foundation needs reinforcement. Revisit fundamentals before beginning ML.';
+ $('verdict').textContent=verdict;
+ $('areaBreakdown').innerHTML='<strong>Performance by area:</strong> '+Object.entries(byCat).map(([k,v])=>`${k}: ${v.c}/${v.t}`).join(' • ');
+ const list=$('reviewList');list.innerHTML='';
+ questions.forEach((q,i)=>{const ok=isCorrect(q,answers[i]);const card=document.createElement('article');card.className='review-item '+(ok?'correct':'wrong');
+ const head=document.createElement('div');head.className='review-head';const h=document.createElement('strong');h.textContent=`${i+1}. ${q.q}`;const tag=document.createElement('span');tag.className='tag';tag.textContent=ok?'Correct':'Incorrect';head.append(h,tag);card.append(head);
+ if(q.code){const pre=document.createElement('pre');pre.className='code';pre.textContent=q.code;card.append(pre)}
+ const your=document.createElement('p');your.className='answer';your.textContent='Your answer: '+(answers[i]===null||answers[i]===''?'Not answered':(q.type==='mcq'||q.type==='debug'?String.fromCharCode(65+answers[i])+'. '+q.opts[answers[i]]:answers[i]));card.append(your);
+ if(!ok){const right=document.createElement('p');right.className='answer';right.innerHTML='<strong>Correct answer: </strong>';right.append(document.createTextNode(q.type==='mcq'||q.type==='debug'?String.fromCharCode(65+q.a)+'. '+q.opts[q.a]:q.display));card.append(right)}
+ const exp=document.createElement('p');exp.className='explain';exp.textContent=q.exp;card.append(exp);list.append(card);});
+ hide('quiz');show('results');show('review');window.scrollTo({top:0,behavior:'smooth'});
+}
+$('startBtn').onclick=()=>{hide('intro');show('quiz');render();window.scrollTo({top:0,behavior:'smooth'})};
+$('prevBtn').onclick=()=>{if(current>0){current--;render()}};
+$('nextBtn').onclick=()=>{if(current<questions.length-1){current++;render()}};
+$('submitBtn').onclick=()=>{const blank=answers.filter(a=>a===null||a==='').length;if(blank&& !confirm(`You have ${blank} unanswered question(s). Submit anyway?`))return;submit()};
+$('reviewBtn').onclick=()=>{$('review').scrollIntoView({behavior:'smooth'})};
+$('backTop').onclick=()=>{$('results').scrollIntoView({behavior:'smooth'})};
+$('retryBtn').onclick=()=>{current=0;answers=Array(questions.length).fill(null);submitted=false;hide('results');hide('review');show('quiz');render();window.scrollTo({top:0,behavior:'smooth'})};
+</script>
+</body></html>
